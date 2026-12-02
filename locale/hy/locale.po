@@ -31,3 +31,7 @@ msgstr "Անտեսվում է այն տողը, որի բանալին արդեն 
 #, fuzzy
 msgid "plugins.generic.customMetadata.editorsOnly"
 msgstr "Այս դաշտը կարող են փոխել միայն խմբագիրները։"
+
+#, fuzzy
+msgid "plugins.generic.customMetadata.fields.invalid"
+msgstr "Այս տողերում կա արժեք, որը հավելումը չի ճանաչում՝ {$lines}։ Տեսակը պետք է լինի text կամ textarea, չորրորդ սյունակը՝ 1 կամ yes (կամ դատարկ), հինգերորդը՝ editors (կամ դատարկ)։"

@@ -31,3 +31,7 @@ msgstr "Μια γραμμή της οποίας το κλειδί υπάρχει
 #, fuzzy
 msgid "plugins.generic.customMetadata.editorsOnly"
 msgstr "Μόνο οι επιμελητές μπορούν να αλλάξουν αυτό το πεδίο."
+
+#, fuzzy
+msgid "plugins.generic.customMetadata.fields.invalid"
+msgstr "Αυτές οι γραμμές έχουν τιμή που το πρόσθετο δεν αναγνωρίζει: {$lines}. Ο τύπος πρέπει να είναι text ή textarea, η τέταρτη στήλη 1 ή yes (ή κενή) και η πέμπτη editors (ή κενή)."

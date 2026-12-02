@@ -31,3 +31,7 @@ msgstr "键已存在于出版物中（如 title 或 abstract）或与前面的�
 #, fuzzy
 msgid "plugins.generic.customMetadata.editorsOnly"
 msgstr "只有编辑可以修改此字段。"
+
+#, fuzzy
+msgid "plugins.generic.customMetadata.fields.invalid"
+msgstr "这些行包含插件无法识别的值：{$lines}。类型必须为 text 或 textarea，第四列为 1 或 yes（或留空），第五列为 editors（或留空）。"

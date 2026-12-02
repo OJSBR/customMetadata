@@ -31,3 +31,7 @@ msgstr "Dòng có khóa đã tồn tại trong ấn phẩm (như title hoặc ab
 #, fuzzy
 msgid "plugins.generic.customMetadata.editorsOnly"
 msgstr "Chỉ biên tập viên mới có thể thay đổi trường này."
+
+#, fuzzy
+msgid "plugins.generic.customMetadata.fields.invalid"
+msgstr "Các dòng này có giá trị mà plugin không nhận ra: {$lines}. Kiểu phải là text hoặc textarea, cột thứ tư là 1 hoặc yes (hoặc để trống), và cột thứ năm là editors (hoặc để trống)."

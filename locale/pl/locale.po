@@ -31,3 +31,7 @@ msgstr "Wiersz, którego klucz już istnieje w publikacji (np. title lub abstrac
 #, fuzzy
 msgid "plugins.generic.customMetadata.editorsOnly"
 msgstr "Tylko redaktorzy mogą zmieniać to pole."
+
+#, fuzzy
+msgid "plugins.generic.customMetadata.fields.invalid"
+msgstr "Te wiersze zawierają wartość, której wtyczka nie rozpoznaje: {$lines}. Typ musi być text lub textarea, czwarta kolumna 1 lub yes (albo pusta), a piąta editors (albo pusta)."

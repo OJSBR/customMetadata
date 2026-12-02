@@ -31,3 +31,7 @@ msgstr "Řádek, jehož klíč už v publikaci existuje (například title nebo 
 #, fuzzy
 msgid "plugins.generic.customMetadata.editorsOnly"
 msgstr "Toto pole mohou měnit pouze editoři."
+
+#, fuzzy
+msgid "plugins.generic.customMetadata.fields.invalid"
+msgstr "Tyto řádky obsahují hodnotu, kterou plugin nezná: {$lines}. Typ musí být text nebo textarea, čtvrtý sloupec 1 nebo yes (nebo prázdný) a pátý editors (nebo prázdný)."

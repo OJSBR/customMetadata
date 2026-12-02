@@ -31,3 +31,7 @@ msgstr "Ред чиј клуч веќе постои во публикација
 #, fuzzy
 msgid "plugins.generic.customMetadata.editorsOnly"
 msgstr "Само уредниците можат да го менуваат ова поле."
+
+#, fuzzy
+msgid "plugins.generic.customMetadata.fields.invalid"
+msgstr "Овие редови имаат вредност што приклучокот не ја препознава: {$lines}. Типот мора да биде text или textarea, четвртата колона 1 или yes (или празна), а петтата editors (или празна)."

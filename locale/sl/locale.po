@@ -31,3 +31,7 @@ msgstr "Vrstica, katere ključ že obstaja v publikaciji (na primer title ali ab
 #, fuzzy
 msgid "plugins.generic.customMetadata.editorsOnly"
 msgstr "To polje lahko spreminjajo samo uredniki."
+
+#, fuzzy
+msgid "plugins.generic.customMetadata.fields.invalid"
+msgstr "Te vrstice vsebujejo vrednost, ki je vtičnik ne pozna: {$lines}. Vrsta mora biti text ali textarea, četrti stolpec 1 ali yes (ali prazen) in peti editors (ali prazen)."

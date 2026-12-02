@@ -31,3 +31,7 @@ msgstr "Рядок, ключ якого вже є в публікації (на�
 #, fuzzy
 msgid "plugins.generic.customMetadata.editorsOnly"
 msgstr "Змінювати це поле можуть лише редактори."
+
+#, fuzzy
+msgid "plugins.generic.customMetadata.fields.invalid"
+msgstr "У цих рядках є значення, яке плагін не розпізнає: {$lines}. Тип має бути text або textarea, четвертий стовпець — 1 або yes (або порожній), п’ятий — editors (або порожній)."

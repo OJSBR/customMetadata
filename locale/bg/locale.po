@@ -31,3 +31,7 @@ msgstr "Ред, чийто ключ вече съществува в публи�
 #, fuzzy
 msgid "plugins.generic.customMetadata.editorsOnly"
 msgstr "Само редакторите могат да променят това поле."
+
+#, fuzzy
+msgid "plugins.generic.customMetadata.fields.invalid"
+msgstr "Тези редове съдържат стойност, която приставката не познава: {$lines}. Типът трябва да е text или textarea, четвъртата колона 1 или yes (или празна), а петата editors (или празна)."

@@ -25,3 +25,6 @@ msgstr "Een regel waarvan de sleutel al in de publicatie bestaat (zoals title of
 
 msgid "plugins.generic.customMetadata.editorsOnly"
 msgstr "Alleen de redacteuren kunnen dit veld wijzigen."
+
+msgid "plugins.generic.customMetadata.fields.invalid"
+msgstr "Deze regels bevatten een waarde die de plugin niet kent: {$lines}. Het type moet text of textarea zijn, de vierde kolom 1 of yes (of leeg) en de vijfde editors (of leeg)."

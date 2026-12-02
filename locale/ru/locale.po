@@ -31,3 +31,7 @@ msgstr "Строка, ключ которой уже есть в публика�
 #, fuzzy
 msgid "plugins.generic.customMetadata.editorsOnly"
 msgstr "Изменять это поле могут только редакторы."
+
+#, fuzzy
+msgid "plugins.generic.customMetadata.fields.invalid"
+msgstr "В этих строках есть значение, которое плагин не распознаёт: {$lines}. Тип должен быть text или textarea, четвёртый столбец — 1 или yes (или пусто), пятый — editors (или пусто)."

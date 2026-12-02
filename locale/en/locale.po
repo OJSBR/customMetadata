@@ -25,3 +25,6 @@ msgstr "A line whose key already exists in the publication (such as title or abs
 
 msgid "plugins.generic.customMetadata.editorsOnly"
 msgstr "Only the editors can change this field."
+
+msgid "plugins.generic.customMetadata.fields.invalid"
+msgstr "These lines have a value the plugin does not know: {$lines}. The type must be text or textarea, the fourth column 1 or yes (or empty), and the fifth editors (or empty)."

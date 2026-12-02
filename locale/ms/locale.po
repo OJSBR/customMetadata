@@ -31,3 +31,7 @@ msgstr "Baris yang kuncinya sudah wujud dalam penerbitan (seperti title atau abs
 #, fuzzy
 msgid "plugins.generic.customMetadata.editorsOnly"
 msgstr "Hanya editor boleh mengubah medan ini."
+
+#, fuzzy
+msgid "plugins.generic.customMetadata.fields.invalid"
+msgstr "Baris ini mempunyai nilai yang tidak dikenali oleh pemalam: {$lines}. Jenis mesti text atau textarea, lajur keempat 1 atau yes (atau kosong), dan lajur kelima editors (atau kosong)."

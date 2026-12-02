@@ -25,3 +25,6 @@ msgstr "É ignorada a linha cuja chave já existe na publicação (como title ou
 
 msgid "plugins.generic.customMetadata.editorsOnly"
 msgstr "Somente os editores podem alterar este campo."
+
+msgid "plugins.generic.customMetadata.fields.invalid"
+msgstr "Estas linhas têm um valor que o plugin não reconhece: {$lines}. O tipo deve ser text ou textarea, a quarta coluna 1 ou sim (ou vazia), e a quinta editores (ou vazia)."

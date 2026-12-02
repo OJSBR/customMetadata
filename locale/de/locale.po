@@ -25,3 +25,6 @@ msgstr "Eine Zeile, deren Schlüssel in der Publikation bereits existiert (etwa 
 
 msgid "plugins.generic.customMetadata.editorsOnly"
 msgstr "Nur die Herausgeber/innen können dieses Feld ändern."
+
+msgid "plugins.generic.customMetadata.fields.invalid"
+msgstr "Diese Zeilen enthalten einen Wert, den das Plugin nicht kennt: {$lines}. Der Typ muss text oder textarea sein, die vierte Spalte 1 oder yes (oder leer) und die fünfte editors (oder leer)."

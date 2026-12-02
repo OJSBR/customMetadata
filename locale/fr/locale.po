@@ -25,3 +25,6 @@ msgstr "Une ligne dont la clé existe déjà dans la publication (comme title ou
 
 msgid "plugins.generic.customMetadata.editorsOnly"
 msgstr "Seuls les éditeurs peuvent modifier ce champ."
+
+msgid "plugins.generic.customMetadata.fields.invalid"
+msgstr "Ces lignes contiennent une valeur que le module ne reconnaît pas : {$lines}. Le type doit être text ou textarea, la quatrième colonne 1 ou yes (ou vide), et la cinquième editors (ou vide)."

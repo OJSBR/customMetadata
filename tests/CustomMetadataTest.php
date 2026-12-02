@@ -114,6 +114,15 @@ class CustomMetadataTest extends PKPTestCase
         $this->assertTrue($fields[2]['multilingual']);
     }
 
+    public function testTheSettingsRefuseAValueThePluginDoesNotKnow(): void
+    {
+        // A misspelt fifth column must not leave a field of the editors open to the authors.
+        $raw = "# comment\na | A | text | | editors\nb | B | text | 0 | Editors only\nc | C | memo\nd | D | text | maybe\n"
+            . "e | E | textarea | sim | editores\nprint-Isbn | Print ISBN\nf | F | text | 1 | authors\ng | G | text | 1 | todos | extra\n\n";
+        $this->assertSame([3, 4, 5, 7, 9], CustomMetadataPlugin::invalidLines($raw));
+        $this->assertSame([], CustomMetadataPlugin::invalidLines("a | A\nb | B | textarea | yes | editors\nc | C | text | não | autores"));
+    }
+
     public function testTheSchemaGetsNewKeysOnlyAndNeverLosesANativeProperty(): void
     {
         $plugin = $this->plugin("title | Title | text\nprintIsbn | Print ISBN\ncollection | Collection | text | 1");

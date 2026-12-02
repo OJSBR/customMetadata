@@ -8,7 +8,7 @@
  *
  * @class CustomMetadataSettingsForm
  *
- * @brief Settings form of the Custom Metadata plugin: the field definitions of a press.
+ * @brief Settings form of the Custom Metadata plugin: the field definitions of a journal or press.
  */
 
 namespace APP\plugins\generic\customMetadata\classes;
@@ -29,7 +29,7 @@ class CustomMetadataSettingsForm extends Form
     }
 
     /**
-     * Load the field definitions of the press.
+     * Load the field definitions of the journal or press.
      */
     public function initData()
     {
@@ -47,6 +47,22 @@ class CustomMetadataSettingsForm extends Form
     }
 
     /**
+     * The definitions are refused when a line has a value the plugin does not know.
+     *
+     * @param bool $callHooks
+     */
+    public function validate($callHooks = true)
+    {
+        $invalid = \APP\plugins\generic\customMetadata\CustomMetadataPlugin::invalidLines((string) $this->getData('customFieldsDefinition'));
+        if ($invalid) {
+            // Before the checks of the form, so that its notification of errors counts this one.
+            $this->addError('customFieldsDefinition', __('plugins.generic.customMetadata.fields.invalid', ['lines' => implode(', ', $invalid)]));
+            $this->errorFields['customFieldsDefinition'] = 1;
+        }
+        return parent::validate($callHooks);
+    }
+
+    /**
      * Render the form.
      *
      * @param null|mixed $template
@@ -59,7 +75,7 @@ class CustomMetadataSettingsForm extends Form
     }
 
     /**
-     * Save the field definitions of the press.
+     * Save the field definitions of the journal or press.
      */
     public function execute(...$functionArgs)
     {

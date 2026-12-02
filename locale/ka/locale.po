@@ -31,3 +31,7 @@ msgstr "ხაზი, რომლის გასაღებიც უკვ�
 #, fuzzy
 msgid "plugins.generic.customMetadata.editorsOnly"
 msgstr "ამ ველის შეცვლა მხოლოდ რედაქტორებს შეუძლიათ."
+
+#, fuzzy
+msgid "plugins.generic.customMetadata.fields.invalid"
+msgstr "ამ სტრიქონებში არის მნიშვნელობა, რომელსაც მოდული არ იცნობს: {$lines}. ტიპი უნდა იყოს text ან textarea, მეოთხე სვეტი 1 ან yes (ან ცარიელი), მეხუთე კი editors (ან ცარიელი)."

@@ -31,3 +31,7 @@ msgstr "キーが出版物にすでに存在する行（title や abstract な�
 #, fuzzy
 msgid "plugins.generic.customMetadata.editorsOnly"
 msgstr "この項目は編集者のみが変更できます。"
+
+#, fuzzy
+msgid "plugins.generic.customMetadata.fields.invalid"
+msgstr "次の行にプラグインが認識できない値があります: {$lines}。タイプは text または textarea、4 列目は 1 または yes（または空）、5 列目は editors（または空）にしてください。"

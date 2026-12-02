@@ -31,3 +31,7 @@ msgstr "En rad vars nyckel redan finns i publikationen (till exempel title eller
 #, fuzzy
 msgid "plugins.generic.customMetadata.editorsOnly"
 msgstr "Endast redaktörerna kan ändra detta fält."
+
+#, fuzzy
+msgid "plugins.generic.customMetadata.fields.invalid"
+msgstr "Dessa rader har ett värde som tillägget inte känner till: {$lines}. Typen måste vara text eller textarea, fjärde kolumnen 1 eller yes (eller tom) och femte editors (eller tom)."

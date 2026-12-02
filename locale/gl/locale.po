@@ -25,3 +25,6 @@ msgstr "Ignórase unha liña cuxa chave xa existe na publicación (como title ou
 
 msgid "plugins.generic.customMetadata.editorsOnly"
 msgstr "Só os editores poden cambiar este campo."
+
+msgid "plugins.generic.customMetadata.fields.invalid"
+msgstr "Estas liñas teñen un valor que o complemento non recoñece: {$lines}. O tipo debe ser text ou textarea, a cuarta columna 1 ou yes (ou baleira), e a quinta editors (ou baleira)."

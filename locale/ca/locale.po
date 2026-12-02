@@ -25,3 +25,6 @@ msgstr "Una línia amb una clau que ja existeix a la publicació (com title o ab
 
 msgid "plugins.generic.customMetadata.editorsOnly"
 msgstr "Només els editors poden canviar aquest camp."
+
+msgid "plugins.generic.customMetadata.fields.invalid"
+msgstr "Aquestes línies tenen un valor que el connector no reconeix: {$lines}. El tipus ha de ser text o textarea, la quarta columna 1 o yes (o buida), i la cinquena editors (o buida)."

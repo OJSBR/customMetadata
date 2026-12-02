@@ -25,3 +25,6 @@ msgstr "Una riga la cui chiave esiste già nella pubblicazione (come title o abs
 
 msgid "plugins.generic.customMetadata.editorsOnly"
 msgstr "Solo gli editor possono modificare questo campo."
+
+msgid "plugins.generic.customMetadata.fields.invalid"
+msgstr "Queste righe hanno un valore che il plugin non riconosce: {$lines}. Il tipo deve essere text o textarea, la quarta colonna 1 o yes (o vuota) e la quinta editors (o vuota)."

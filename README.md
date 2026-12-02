@@ -2,10 +2,10 @@
 
 [![OJS](https://img.shields.io/badge/OJS-3.5-brightgreen)](https://pkp.sfu.ca/ojs/)
 [![OMP](https://img.shields.io/badge/OMP-3.4%20%7C%203.5-brightgreen)](https://pkp.sfu.ca/omp/)
-[![Version](https://img.shields.io/badge/version-5.0.0.0-blue)](version.xml)
+[![Version](https://img.shields.io/badge/version-5.0.1.0-blue)](version.xml)
 [![License](https://img.shields.io/badge/license-GPL--3.0-lightgrey)](LICENSE)
 
-**⬇️ Install package:** [OJS and OMP 3.5](https://github.com/OJSBR/customMetadata/releases/download/5.0.0.0/customMetadata-5.0.0.0.tar.gz) · [OMP 3.4](https://github.com/OJSBR/customMetadata/releases/download/4.0.0.0/customMetadata-4.0.0.0.tar.gz) — or browse all [Releases](../../releases).
+**⬇️ Install package:** [OJS and OMP 3.5](https://github.com/OJSBR/customMetadata/releases/download/5.0.1.0/customMetadata-5.0.1.0.tar.gz) · [OMP 3.4](https://github.com/OJSBR/customMetadata/releases/download/4.0.0.0/customMetadata-4.0.0.0.tar.gz) — or browse all [Releases](../../releases).
 
 A generic plugin for **Open Journal Systems (OJS)** and **Open Monograph Press (OMP)** that lets
 you add configurable extra metadata fields to the publication **Metadata** tab. Each field is
@@ -20,16 +20,25 @@ schema and are available in the theme via `$publication->getData('key')` or
 
 | Application | Branch | Plugin release |
 |-------------|--------|----------------|
-| OJS 3.5.x and OMP 3.5.x | [`stable-3_5_0`](../../tree/stable-3_5_0) *(default)* | 5.0.0.0 |
+| OJS 3.5.x and OMP 3.5.x | [`stable-3_5_0`](../../tree/stable-3_5_0) *(default)* | 5.0.1.0 |
 | OMP 3.4.x   | [`stable-3_4_0`](../../tree/stable-3_4_0) | 4.0.0.0 |
 
 One package serves OJS and OMP 3.5: the plugin only uses what both share (the publication
 schema and the Metadata form of the PKP library). Both branches follow PKP issue #11793: the
 schema/form hooks are always registered and the `getEnabled()` check runs inside the callbacks,
-so the publication schema is extended on every request and the SchemaDAO save does not silently
-drop the custom fields.
+so the publication schema is extended on every request: a new version of a publication copies
+only the properties of the schema, and the custom fields of a journal where the plugin is off
+would be lost otherwise.
 
-> **New in 1.1.0.0.** OJS 3.5 support, and a fifth column that keeps a field for the editors.
+> **New in 5.0.1.0.** The settings refuse a line with a value the plugin does
+> not know (a key with other characters than letters, numbers and underscore, a type other than
+> `text` or `textarea`, a fourth column other than `1`/`yes`/`0`/`no` or a fifth other than
+> `editors`), and name the lines: before, a misspelt fifth column such as `Editors only` left the
+> field open to the authors without a word. And a field kept for the editors stays theirs while
+> the plugin is off in the journal too: the field stays in the schema, and writable through the
+> API, as long as it is defined.
+>
+> **Earlier releases (numbered 1.x.x.x before 5.0.0.0 and 4.0.0.0).** 1.1.0.0: OJS 3.5 support, and a fifth column that keeps a field for the editors.
 > Existing definitions keep working unchanged: a line without the fifth column stays editable by
 > everyone who can edit the publication, as before.
 >
@@ -97,6 +106,19 @@ or an author an editor allowed to change the metadata — gets:
   enough, since the API accepts every key of the schema from whoever may edit the publication;
   a form that sends the value back unchanged is accepted.
 
+### Limitations
+
+- **Writing, not reading.** A field kept for the editors cannot be changed by the authors, but
+  they see its value read-only on the Metadata tab, and the publication API returns it. Do not
+  use it for something the authors must not see.
+- **Native XML export and import.** The values do not travel with the native XML export and
+  import of OJS and OMP, which write a fixed list of publication properties.
+- **Removing a line** hides the field; the values already saved stay in `publication_settings`
+  and come back if the line does.
+- **Choose keys of your own**, such as `cm_printIsbn`: a key a later OJS or OMP release starts to
+  use for a property of its own is left to the core, and the values saved under it would feed
+  that property.
+
 ## Tests
 
 - **PHPUnit** (`tests/*Test.php`, on `PKP\tests\PKPTestCase`): the plugin classes against the
@@ -133,9 +155,8 @@ Tests are kept in the repository and are not part of the release package.
 
 ## AI use
 
-Generative AI (Claude, by Anthropic) was used to write and run tests, improve the code and bring
-it in line with PKP standards. Every change is reviewed and tested by OJSBR, which is responsible
-for the published releases.
+Generative AI was used for testing and review. Every change is reviewed and tested by OJSBR,
+which is responsible for the published releases.
 
 ## Contributing
 
@@ -156,7 +177,7 @@ Cada campo pode ser editável também pelos autores ou somente pelos editores. O
 persistidos no schema da publicação e ficam disponíveis no tema via
 `$publication->getData('chave')` ou `$publication->getLocalizedData('chave')`.
 
-**⬇️ Pacote de instalação:** [OJS e OMP 3.5](https://github.com/OJSBR/customMetadata/releases/download/5.0.0.0/customMetadata-5.0.0.0.tar.gz) · [OMP 3.4](https://github.com/OJSBR/customMetadata/releases/download/4.0.0.0/customMetadata-4.0.0.0.tar.gz).
+**⬇️ Pacote de instalação:** [OJS e OMP 3.5](https://github.com/OJSBR/customMetadata/releases/download/5.0.1.0/customMetadata-5.0.1.0.tar.gz) · [OMP 3.4](https://github.com/OJSBR/customMetadata/releases/download/4.0.0.0/customMetadata-4.0.0.0.tar.gz).
 
 > **Desenvolvido e mantido pela [OJSBR](https://ojsbr.com).** Veja a seção
 > [Créditos e autoria](#créditos-e-autoria) abaixo.
@@ -165,16 +186,25 @@ persistidos no schema da publicação e ficam disponíveis no tema via
 
 | Aplicação | Branch | Release do plugin |
 |-----------|--------|-------------------|
-| OJS 3.5.x e OMP 3.5.x | [`stable-3_5_0`](../../tree/stable-3_5_0) *(padrão)* | 5.0.0.0 |
+| OJS 3.5.x e OMP 3.5.x | [`stable-3_5_0`](../../tree/stable-3_5_0) *(padrão)* | 5.0.1.0 |
 | OMP 3.4.x | [`stable-3_4_0`](../../tree/stable-3_4_0) | 4.0.0.0 |
 
 Um pacote só atende OJS e OMP 3.5: o plugin usa apenas o que os dois compartilham (o schema da
 publicação e o formulário de Metadados da biblioteca da PKP). As duas branches seguem a issue
 #11793 da PKP: os hooks de schema/formulário são sempre registrados e o `getEnabled()` é checado
-dentro dos callbacks, para que o schema da publicação seja estendido em todo request e o
-SchemaDAO não descarte os campos.
+dentro dos callbacks, para que o schema da publicação seja estendido em todo request: uma versão
+nova da publicação copia só as propriedades do schema, e os campos de uma revista com o plugin
+desligado se perderiam.
 
-> **Novo na 1.1.0.0.** Suporte ao OJS 3.5 e uma quinta coluna que reserva o campo aos editores.
+> **Novo na 5.0.1.0.** As configurações recusam linha com um valor que o
+> plugin não conhece (chave com caracteres além de letras, números e sublinhado, tipo diferente de
+> `text` ou `textarea`, quarta coluna diferente de `1`/`sim`/`0`/`não` ou quinta diferente de
+> `editores`) e dizem quais são as linhas: antes, uma quinta coluna escrita errado, como
+> `Só editores`, deixava o campo aberto aos autores sem aviso. E o campo reservado aos editores
+> continua deles também com o plugin desligado na revista: o campo fica no schema, e gravável pela
+> API, enquanto estiver definido.
+>
+> **Versões anteriores (numeradas 1.x.x.x antes da 5.0.0.0 e da 4.0.0.0).** 1.1.0.0: suporte ao OJS 3.5 e uma quinta coluna que reserva o campo aos editores.
 > As definições existentes continuam valendo sem mudança: linha sem a quinta coluna segue
 > editável por todos que podem editar a publicação, como antes.
 >
@@ -234,6 +264,19 @@ submissão, ou o autor a quem o editor liberou alterar os metadados — recebe:
   porque a API aceita qualquer chave do schema de quem pode editar a publicação; o formulário que
   devolve o valor sem mudança é aceito.
 
+### Limitações
+
+- **Escrita, não leitura.** O autor não altera o campo reservado aos editores, mas vê o valor
+  somente para leitura na aba Metadados, e a API da publicação o devolve. Não use para algo que o
+  autor não pode ver.
+- **Exportação e importação XML nativa.** Os valores não viajam na exportação e importação XML
+  nativa do OJS e do OMP, que gravam uma lista fixa de propriedades da publicação.
+- **Apagar uma linha** esconde o campo; os valores já gravados ficam em `publication_settings` e
+  voltam se a linha voltar.
+- **Use chaves próprias**, como `cm_isbnImpresso`: uma chave que uma versão futura do OJS ou do
+  OMP passe a usar para uma propriedade dela fica com o núcleo, e os valores gravados nela
+  alimentariam essa propriedade.
+
 ### Testes
 
 PHPUnit em `tests/` (sobre `PKP\tests\PKPTestCase`) e Cypress em `cypress/tests/functional/`
@@ -258,9 +301,8 @@ Os testes ficam no repositório e não fazem parte do pacote da release.
 
 ### Uso de IA
 
-Foi usada IA generativa (Claude, da Anthropic) para escrever e rodar testes, melhorar o código e
-alinhá-lo aos padrões da PKP. Toda mudança é revisada e testada pela OJSBR, que responde pelas
-releases publicadas.
+Foi usada IA generativa para testes e revisão. Toda mudança é revisada e testada pela OJSBR, que
+responde pelas releases publicadas.
 
 ### Licença
 

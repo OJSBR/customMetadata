@@ -31,3 +31,7 @@ msgstr "Anahtarı yayında zaten bulunan (title veya abstract gibi) ya da öncek
 #, fuzzy
 msgid "plugins.generic.customMetadata.editorsOnly"
 msgstr "Bu alanı yalnızca editörler değiştirebilir."
+
+#, fuzzy
+msgid "plugins.generic.customMetadata.fields.invalid"
+msgstr "Bu satırlarda eklentinin tanımadığı bir değer var: {$lines}. Tür text veya textarea, dördüncü sütun 1 veya yes (ya da boş), beşinci sütun ise editors (ya da boş) olmalıdır."

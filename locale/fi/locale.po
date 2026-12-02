@@ -31,3 +31,7 @@ msgstr "Rivi, jonka avain on jo julkaisussa (esimerkiksi title tai abstract) tai
 #, fuzzy
 msgid "plugins.generic.customMetadata.editorsOnly"
 msgstr "Vain toimittajat voivat muuttaa tätä kenttää."
+
+#, fuzzy
+msgid "plugins.generic.customMetadata.fields.invalid"
+msgstr "Näillä riveillä on arvo, jota lisäosa ei tunne: {$lines}. Tyypin on oltava text tai textarea, neljännen sarakkeen 1 tai yes (tai tyhjä) ja viidennen editors (tai tyhjä)."

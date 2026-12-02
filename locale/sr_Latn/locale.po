@@ -31,3 +31,7 @@ msgstr "Red čiji ključ već postoji u publikaciji (kao title ili abstract) ili
 #, fuzzy
 msgid "plugins.generic.customMetadata.editorsOnly"
 msgstr "Ovo polje mogu da menjaju samo urednici."
+
+#, fuzzy
+msgid "plugins.generic.customMetadata.fields.invalid"
+msgstr "Ovi redovi imaju vrednost koju dodatak ne prepoznaje: {$lines}. Tip mora biti text ili textarea, četvrta kolona 1 ili yes (ili prazna), a peta editors (ili prazna)."

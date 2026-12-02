@@ -31,3 +31,7 @@ msgstr "سطری که کلید آن از قبل در انتشار وجود دا�
 #, fuzzy
 msgid "plugins.generic.customMetadata.editorsOnly"
 msgstr "فقط ویراستاران می‌توانند این فیلد را تغییر دهند."
+
+#, fuzzy
+msgid "plugins.generic.customMetadata.fields.invalid"
+msgstr "این خطوط مقداری دارند که افزونه آن را نمی‌شناسد: {$lines}. نوع باید text یا textarea باشد، ستون چهارم 1 یا yes (یا خالی) و ستون پنجم editors (یا خالی)."

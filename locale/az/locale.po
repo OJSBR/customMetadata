@@ -31,3 +31,7 @@ msgstr "Açarı nəşrdə artıq mövcud olan (məsələn, title və ya abstract
 #, fuzzy
 msgid "plugins.generic.customMetadata.editorsOnly"
 msgstr "Bu sahəni yalnız redaktorlar dəyişə bilər."
+
+#, fuzzy
+msgid "plugins.generic.customMetadata.fields.invalid"
+msgstr "Bu sətirlərdə plaginin tanımadığı dəyər var: {$lines}. Tip text və ya textarea, dördüncü sütun 1 və ya yes (və ya boş), beşinci isə editors (və ya boş) olmalıdır."

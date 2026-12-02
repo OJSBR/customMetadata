@@ -31,3 +31,7 @@ msgstr "Argitalpenean dagoeneko badagoen gakoa (adibidez, title edo abstract) ed
 #, fuzzy
 msgid "plugins.generic.customMetadata.editorsOnly"
 msgstr "Editoreek soilik alda dezakete eremu hau."
+
+#, fuzzy
+msgid "plugins.generic.customMetadata.fields.invalid"
+msgstr "Lerro hauek pluginak ezagutzen ez duen balio bat dute: {$lines}. Motak text edo textarea izan behar du, laugarren zutabeak 1 edo yes (edo hutsik) eta bosgarrenak editors (edo hutsik)."

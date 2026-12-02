@@ -31,3 +31,7 @@ msgstr "Un rând a cărui cheie există deja în publicație (cum ar fi title sa
 #, fuzzy
 msgid "plugins.generic.customMetadata.editorsOnly"
 msgstr "Doar editorii pot modifica acest câmp."
+
+#, fuzzy
+msgid "plugins.generic.customMetadata.fields.invalid"
+msgstr "Aceste rânduri au o valoare pe care modulul nu o recunoaște: {$lines}. Tipul trebuie să fie text sau textarea, a patra coloană 1 sau yes (sau goală), iar a cincea editors (sau goală)."

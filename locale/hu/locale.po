@@ -31,3 +31,7 @@ msgstr "Figyelmen kívül marad az a sor, amelynek kulcsa már létezik a kiadv�
 #, fuzzy
 msgid "plugins.generic.customMetadata.editorsOnly"
 msgstr "Ezt a mezőt csak a szerkesztők módosíthatják."
+
+#, fuzzy
+msgid "plugins.generic.customMetadata.fields.invalid"
+msgstr "Ezekben a sorokban olyan érték van, amelyet a bővítmény nem ismer: {$lines}. A típus text vagy textarea lehet, a negyedik oszlop 1 vagy yes (vagy üres), az ötödik editors (vagy üres)."

@@ -41,6 +41,17 @@ class CustomMetadataPlugin extends GenericPlugin
     /** Values of the fifth column that keep a field for the editors. */
     public const EDITORS_ONLY = ['editor', 'editors', 'editores', 'editoras'];
 
+    /** Values of the fifth column that leave a field to the authors too (or an empty column). */
+    public const EVERYONE = ['all', 'authors', 'todos', 'autores'];
+
+    /** Values of the third column. */
+    public const TYPES = ['text', 'textarea'];
+
+    /** Values of the fourth column: multilingual or not. */
+    public const MULTILINGUAL_YES = ['1', 'yes', 'true', 'y', 'sim', 's'];
+
+    public const MULTILINGUAL_NO = ['0', 'no', 'false', 'n', 'não', 'nao'];
+
     /** @var string[] Keys this plugin added to the publication schema in this request */
     protected $schemaKeys = [];
 
@@ -123,7 +134,7 @@ class CustomMetadataPlugin extends GenericPlugin
                 continue;
             }
             $type = (isset($parts[2]) && strtolower($parts[2]) === 'textarea') ? 'textarea' : 'text';
-            $multilingual = isset($parts[3]) && in_array(strtolower($parts[3]), ['1', 'sim', 'true', 'yes', 'y', 's']);
+            $multilingual = isset($parts[3]) && in_array(mb_strtolower($parts[3]), self::MULTILINGUAL_YES, true);
             $fields[$key] = [
                 'key' => $key,
                 'label' => ($parts[1] ?? '') !== '' ? $parts[1] : $key,
@@ -133,6 +144,35 @@ class CustomMetadataPlugin extends GenericPlugin
             ];
         }
         return array_values($fields);
+    }
+
+    /**
+     * The lines of a definition text with a value the plugin does not know (a key with other
+     * characters than letters, numbers and underscore, or an unknown type, multilingual flag
+     * or who edits), by line number: refused by the settings form instead of read as the
+     * default, which would leave a field meant for the editors open to the authors.
+     *
+     * @return int[]
+     */
+    public static function invalidLines(string $raw): array
+    {
+        $invalid = [];
+        foreach (preg_split('/\r\n|\r|\n/', $raw) as $index => $line) {
+            $line = trim($line);
+            if ($line === '' || str_starts_with($line, '#')) {
+                continue;
+            }
+            $parts = array_map(fn ($part) => mb_strtolower(trim($part)), explode('|', $line));
+            $key = trim(explode('|', $line)[0]);
+            if ($key === '' || preg_match('/[^A-Za-z0-9_]/', $key)
+                || (($parts[2] ?? '') !== '' && !in_array($parts[2], self::TYPES, true))
+                || (($parts[3] ?? '') !== '' && !in_array($parts[3], array_merge(self::MULTILINGUAL_YES, self::MULTILINGUAL_NO), true))
+                || (($parts[4] ?? '') !== '' && !in_array($parts[4], array_merge(self::EDITORS_ONLY, self::EVERYONE), true))
+                || count($parts) > 5) {
+                $invalid[] = $index + 1;
+            }
+        }
+        return $invalid;
     }
 
     /**
@@ -244,13 +284,17 @@ class CustomMetadataPlugin extends GenericPlugin
         if (!$user) {
             return Hook::CONTINUE;
         }
-        $submission = Repo::submission()->get((int) $publication->getData('submissionId'));
-        if (!$submission || !$this->getEnabled($submission->getData('contextId'))) {
+        // Whether or not the plugin is on: the fields stay in the schema (and writable through
+        // the API) while they are defined, so the rule holds as long as they are.
+        $changed = self::changedEditorsOnlyKeys($this->getCustomFields(), $props, $publication);
+        if (!$changed) {
             return Hook::CONTINUE;
         }
-
-        $changed = self::changedEditorsOnlyKeys($this->getCustomFields(), $props, $publication);
-        if ($changed && !$this->isEditor($user, $submission->getId(), $submission->getData('contextId'))) {
+        $submission = Repo::submission()->get((int) $publication->getData('submissionId'));
+        if (!$submission) {
+            return Hook::CONTINUE;
+        }
+        if (!$this->isEditor($user, $submission->getId(), $submission->getData('contextId'))) {
             foreach ($changed as $key) {
                 $errors[$key][] = __('plugins.generic.customMetadata.editorsOnly');
             }
@@ -324,8 +368,8 @@ class CustomMetadataPlugin extends GenericPlugin
         }
         return StageAssignment::withSubmissionIds([$submissionId])
             ->withUserId($user->getId())
-            ->get()
-            ->contains(fn (StageAssignment $assignment) => $assignment->userGroup && $assignment->userGroup->roleId != Role::ROLE_ID_AUTHOR);
+            ->withRoleIds([Role::ROLE_ID_MANAGER, Role::ROLE_ID_SUB_EDITOR, Role::ROLE_ID_ASSISTANT])
+            ->exists();
     }
 
     /**

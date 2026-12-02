@@ -31,3 +31,7 @@ msgstr "يُتجاهل السطر الذي يكون مفتاحه موجودًا 
 #, fuzzy
 msgid "plugins.generic.customMetadata.editorsOnly"
 msgstr "لا يمكن تغيير هذا الحقل إلا من قبل المحررين."
+
+#, fuzzy
+msgid "plugins.generic.customMetadata.fields.invalid"
+msgstr "تحتوي هذه الأسطر على قيمة لا تعرفها الإضافة: {$lines}. يجب أن يكون النوع text أو textarea، والعمود الرابع 1 أو yes (أو فارغًا)، والخامس editors (أو فارغًا)."

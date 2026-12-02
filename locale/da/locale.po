@@ -31,3 +31,7 @@ msgstr "En linje, hvis nøgle allerede findes i publikationen (f.eks. title elle
 #, fuzzy
 msgid "plugins.generic.customMetadata.editorsOnly"
 msgstr "Kun redaktørerne kan ændre dette felt."
+
+#, fuzzy
+msgid "plugins.generic.customMetadata.fields.invalid"
+msgstr "Disse linjer har en værdi, som pluginet ikke kender: {$lines}. Typen skal være text eller textarea, fjerde kolonne 1 eller yes (eller tom) og femte editors (eller tom)."
