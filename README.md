@@ -102,9 +102,8 @@ Tests are kept in the repository and are not part of the release package.
 
 ## AI use
 
-Generative AI (Claude, by Anthropic) was used to write and run tests, improve the code and bring
-it in line with PKP standards. Every change is reviewed and tested by OJSBR, which is responsible
-for the published releases.
+Generative AI was used for testing and review. Every change is reviewed and tested by OJSBR,
+which is responsible for the published releases.
 
 ## Contributing
 
@@ -188,9 +187,8 @@ Os testes ficam no repositório e não fazem parte do pacote da release.
 
 ### Uso de IA
 
-Foi usada IA generativa (Claude, da Anthropic) para escrever e rodar testes, melhorar o código e
-alinhá-lo aos padrões da PKP. Toda mudança é revisada e testada pela OJSBR, que responde pelas
-releases publicadas.
+Foi usada IA generativa para testes e revisão. Toda mudança é revisada e testada pela OJSBR, que
+responde pelas releases publicadas.
 
 ### Licença
 
